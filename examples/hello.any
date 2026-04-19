@@ -1,0 +1,37 @@
+<js>
+// Top-level `let` / `const` are rewritten to `var` by the JS transform so
+// they reach globalThis and flow through the implicit-sharing Proxy.
+const users = ["alice", "bob", "charlie"];
+console.log("[js] produced users:", users);
+</js>
+
+<py>
+# `users` auto-resolves from the shared store.
+lengths = [len(u) for u in users]
+greeting = f"hello from python, {len(users)} users"
+print(f"[py] lengths: {lengths}")
+</py>
+
+<cs>
+// C# reads are explicit — Shared<T>(name) names the type at the boundary.
+var lengths = Shared<int[]>("lengths");
+var users = Shared<string[]>("users");
+var sum = lengths.Sum();
+var avg = lengths.Average();
+var longest = users.OrderByDescending(u => u.Length).First();
+Console.WriteLine($"[cs] sum={sum} avg={avg:F2} longest={longest}");
+Share("cs_stats", new { sum, avg, longest });
+</cs>
+
+<js>
+// `greeting`, `lengths`, and `cs_stats` all auto-resolve.
+const total = lengths.reduce((a, b) => a + b, 0);
+console.log("[js]", greeting);
+console.log("[js] total chars:", total);
+console.log("[js] stats from C#:", cs_stats);
+</js>
+
+<py>
+print(f"[py] got total back: {total}")
+print(f"[py] C# stats round-tripped: {cs_stats}")
+</py>

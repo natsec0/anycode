@@ -1,0 +1,10 @@
+<js>
+share("node_version", process.version);
+share("exec_path", process.execPath);
+console.log("[js] version:", process.version);
+console.log("[js] execPath:", process.execPath);
+</js>
+
+<js>
+console.log("[js] from second block, node_version=", shared("node_version"));
+</js>

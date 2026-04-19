@@ -1,0 +1,19 @@
+{
+  "name": "anycode",
+  "version": "0.1.0",
+  "description": "Run one source file with blocks in multiple languages that share values via a common store.",
+  "bin": {
+    "anycode": "bin/anycode.js"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/anycode.js",
+    "example": "node bin/anycode.js examples/hello.any"
+  },
+  "dependencies": {
+    "acorn": "^8.16.0"
+  }
+}
