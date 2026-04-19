@@ -1,11 +1,11 @@
 # anycode
 
-Write multiple language in the same file and share variables and states between them.
+Write multiple languages in the same file and share variables and states between them.
 
 Read data in javascript, process it in python and then use C# LINQ queries. 
 
 
-```
+```html
 <js>
 const users = ["alice", "bob", "charlie"];
 </js>
